@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Enrique</title>
+</head>
+<body class="has-page-bg"></body>
+    <header class="top" style="--header-height:72px;">
+        <nav class="nav-inner" role="navigation" aria-label="Navegación principal" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:12px 20px;box-sizing:border-box;max-width:none;">
+            <h1 class="titulo" style="margin:0;">
+                <a href="index.html" aria-label="Ir al inicio">
+                    <img src="Imag-enes/Ecardenas.webp" alt="papá" width="250" style="vertical-align:middle;display:block;">
+                </a>
+            </h1>
+
+            <!-- Burger button (visible en pantallas pequeñas) -->
+            <button class="burger" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menú" type="button" style="background:none;border:0;cursor:pointer;padding:10px;display:inline-flex;align-items:center;justify-content:center;">
+                <span class="burger-inner" aria-hidden="true" style="position:relative;display:inline-block;width:34px;height:22px;">
+                    <span style="position:absolute;left:0;right:0;top:0;height:3px;background:#fff;border-radius:2px;transform-origin:center;transition:transform .32s ease,opacity .25s ease;"></span>
+                    <span style="position:absolute;left:0;right:0;top:9px;height:3px;background:#fff;border-radius:2px;transition:transform .32s ease,opacity .25s ease;"></span>
+                    <span style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#fff;border-radius:2px;transform-origin:center;transition:transform .32s ease,opacity .25s ease;"></span>
+                </span>
+            </button>
+
+            <!-- Menu principal: en PC se muestra horizontal; en móvil es un panel que entra de derecha a izquierda -->
+            <ul id="main-menu" class="menu" role="menubar" style="list-style:none;margin:0;padding:0;display:flex;gap:12px;align-items:center;">
+                <!-- 'Inicio' agregado y marcado como activo para el inicio -->
+                <li role="none"><a role="menuitem" href="index.html" class="menu-item active" aria-current="page" aria-label="Inicio (actual)" style="display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;background:#000;color:#fff;font-weight:800;">Inicio</a></li>
+                <!-- 'Importante' ahora es la siguiente opción. Cambia los href luego por tus archivos reales. -->
+                <li role="none" class="importante"><a role="menuitem" href="importante.html" class="important-btn menu-item" style="display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;background:#ff6b00;color:#fff;font-weight:800;">Importante</a></li>
+                <li role="none"><a role="menuitem" href="servicios.html" class="menu-item" style="display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;background:transparent;color:#fff;font-weight:700;">Servicios</a></li>
+                <li role="none"><a role="menuitem" href="sobre-mi.html" class="menu-item" style="display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;background:transparent;color:#fff;font-weight:700;">Sobre mí</a></li>
+                <li role="none"><a role="menuitem" href="clientes.html" class="menu-item" style="display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;background:transparent;color:#fff;font-weight:700;">Clientes</a></li>
+                <li role="none"><a role="menuitem" href="contacto.html" class="menu-item" style="display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;background:#1e90ff;color:#fff;font-weight:800;">Contacto</a></li>
+                <!-- Fin: cambiar hrefs arriba según tu estructura -->
+            </ul>
+        </nav>
+
+        <style>
+            /* --- estilos específicos del nav/burger/menu --- */
+
+            /* Forzar todos los botones del menú a fondo negro */
+            .top .menu a,
+            .top .menu a.menu-item,
+            .top .menu a.important-btn,
+            .top .menu li.importante a {
+                background: #000 !important;
+                color: #fff !important;
+            }
+
+            /* Por defecto (desktop): mostrar menú inline y ocultar burger */
+            .top .burger { display: none; }
+            .top .menu { display: flex; align-items: center; gap: 12px; }
+
+            /* Resaltar botón 'Importante' (aplica tanto en desktop como en móvil) */
+            .top .menu li.importante a,
+            .top .menu a.important-btn {
+                box-shadow: 0 6px 18px rgba(55, 0, 255, 0.16), 0 0 8px rgba(255,107,0,0.08) inset;
+            }
+
+            /* estilos comunes de interacción (no causan reflow) */
+            .top .menu a.menu-item {
+                transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+                transform-origin: center center;
+                display:inline-block; /* asegura que transform no cambie el flujo */
+            }
+
+            /* Responsive: móvil hasta ~768px -> burger visible, el menú inline desaparece
+               y se usa el UL como panel off-canvas que entra desde la derecha.
+               El panel comienza un poco más abajo del header (separación extra para evitar solaparse). */
+            @media screen and (max-width: 768px) {
+                .top .nav-inner { padding-right:8px; }
+
+                /* mostrar burger en móvil */
+                .top .burger { display: inline-flex; z-index: 1003; }
+
+                /* convertir la UL en panel off-canvas; no se muestra inline en la cabecera */
+                .top .menu {
+                    display: block; /* ya no inline en la cabecera */
+                    position: fixed;
+                    /* bajar más el panel para que no topen con el header */
+                    top: calc(var(--header-height, 72px) + 24px);
+                    right: 0;
+                    /* restar la misma separación de la altura para evitar overflow */
+                    height: calc(100vh - (var(--header-height, 72px) + 24px));
+                    /* Ocupa solo 1/4 de la anchura de la pantalla */
+                    width: 25vw;
+                    /* asegurar legibilidad en pantallas muy pequeñas / grandes */
+                    min-width: 160px;
+                    max-width: 320px;
+                    background: linear-gradient(180deg, rgba(10,10,10,0.98), rgba(6,6,6,0.96));
+                    -webkit-backdrop-filter: blur(6px);
+                    backdrop-filter: blur(6px);
+                    box-shadow: -18px 0 40px rgba(0,0,0,0.45);
+                    padding: 24px 18px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+                    /* empezar justo fuera de pantalla (una distancia igual a su propio ancho) */
+                    transform: translateX(100%);
+                    transition: transform .38s cubic-bezier(.2,.9,.2,1);
+                    z-index: 1002;
+                    overflow-y: auto;
+                }
+                .top .menu.open { transform: translateX(0); }
+
+                .top .menu li { width:100%; list-style:none; }
+                .top .menu a {
+                    width:100%;
+                    padding:12px 14px;
+                    display:inline-block;
+                    border-radius:8px;
+                    color:#fff;
+                    text-decoration:none;
+                    font-weight:700;
+                    background:transparent;
+                }
+                .top .menu a:hover { background: rgba(255,255,255,0.04); }
+
+                /* overlay cuando el menu está abierto: no cubre el header (queda arriba)
+                   ajustado para la misma separación que el panel */
+                .menu-overlay {
+                    position: fixed;
+                    top: calc(var(--header-height, 72px) + 24px);
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0,0,0,0.36);
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: opacity .28s ease;
+                    z-index: 1001;
+                }
+                .menu-overlay.visible { opacity:1; pointer-events:auto; }
+
+                /* animación transform del icono burger -> X */
+                .burger[aria-expanded="true"] .burger-inner span:nth-child(1) {
+                    transform: translateY(9px) rotate(45deg);
+                }
+                .burger[aria-expanded="true"] .burger-inner span:nth-child(2) {
+                    opacity: 0;
+                }
+                .burger[aria-expanded="true"] .burger-inner span:nth-child(3) {
+                    transform: translateY(-9px) rotate(-45deg);
+                }
+
+                /* en móvil el botón 'Importante' puede usar un color un poco más suave */
+                .top .menu li.importante a { background: linear-gradient(90deg,#0004ff,#060735); color:#fff; }
+            }
+
+            /* Desktop: asegurar que el menu se vea como botones inline y ocultar burger en pantallas grandes */
+            @media screen and (min-width: 769px) {
+                /* dejar el fondo del body transparente para que se vea la imagen, pero el header en negro */
+                body { background: transparent !important; }
+                .top { background: #000 !important; }
+
+                /* Forzar que todos los elementos del menú tengan fondo azul marino en desktop.
+                   Se usan !important para sobreescribir los estilos inline presentes en los enlaces. */
+                .top .menu { display:flex !important; position: static !important; transform: none !important; height: auto !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+                .top .menu a {
+                    color: #fff !important;
+                    background: #001f3f !important;
+                    padding: 8px 14px !important;
+                    border-radius: 8px !important;
+                    text-decoration: none !important;
+                    display: inline-block !important;
+                    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+                }
+
+                /* efecto hover que hace el elemento un poco más pequeño (transform only) */
+                .top .menu a.menu-item:hover {
+                    transform: scale(.97);
+                    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+                }
+
+                /* estado activo / current: fondo negro (destacado) */
+                .top .menu a.menu-item.active,
+                .top .menu a.menu-item[aria-current="page"] {
+                    background: #000 !important;
+                    color: #fff !important;
+                    font-weight: 800 !important;
+                }
+
+                .top .burger { display:none !important; }
+                /* ocultar overlay en desktop */
+                .menu-overlay { display:none; }
+            }
+        </style>
+
+        <!-- Overlay para cerrar el panel -->
+        <div class="menu-overlay" aria-hidden="true"></div>
+
+        <script>
+            (function(){
+                var burger = document.querySelector('.top .burger');
+                var menu = document.getElementById('main-menu');
+                var overlay = document.querySelector('.menu-overlay');
+
+                if (!burger || !menu) return;
+
+                function openMenu(){
+                    menu.classList.add('open');
+                    overlay.classList.add('visible');
+                    burger.setAttribute('aria-expanded','true');
+                    // prevenir scroll detrás del panel solo en móvil
+                    if (window.matchMedia('(max-width: 768px)').matches) {
+                        document.documentElement.style.overflow = 'hidden';
+                    }
+                }
+                function closeMenu(){
+                    menu.classList.remove('open');
+                    overlay.classList.remove('visible');
+                    burger.setAttribute('aria-expanded','false');
+                    document.documentElement.style.overflow = '';
+                }
+
+                burger.addEventListener('click', function(){
+                    var expanded = burger.getAttribute('aria-expanded') === 'true';
+                    if (expanded) closeMenu(); else openMenu();
+                });
+
+                overlay.addEventListener('click', closeMenu);
+
+                // cerrar al clicar cualquier enlace del menú (útil en móvil)
+                menu.querySelectorAll('a').forEach(function(a){
+                    a.addEventListener('click', function(){ 
+                        // dejar navegar pero cerrar el panel inmediatamente
+                        closeMenu();
+                    });
+                });
+
+                // cerrar con Escape
+                window.addEventListener('keydown', function(e){
+                    if (e.key === 'Escape') closeMenu();
+                });
+
+                // si se amplia la pantalla a desktop, asegurar que el panel esté cerrado
+                var mql = window.matchMedia('(min-width: 769px)');
+                function checkMq(e){
+                    if (e.matches) closeMenu();
+                }
+                if (mql.addEventListener) {
+                    mql.addEventListener('change', checkMq);
+                } else if (mql.addListener) {
+                    mql.addListener(checkMq);
+                }
+            })();
+        </script>
+</header>
+
+<!-- Full-page background image cubriendo toda la pantalla (incluido el header) -->
+<div class="page-bg" aria-hidden="true"></div>
+
+<style>
+/* Mantener el body transparente cuando se usa la imagen de fondo */
+.has-page-bg { background: transparent !important; }
+
+/* La imagen ahora comienza en top:0 para cubrir también el header */
+.page-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('Imag-enes/city.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    -webkit-background-size: cover;
+    z-index: 0;
+    pointer-events: none; /* no interfiere con interacciones */
+}
+
+/* Asegurar que el contenido principal, header y footer estén por encima de la imagen */
+.top, main, footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Si quieres una capa oscura sobre la imagen para mejor legibilidad */
+.page-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.28); /* ajusta opacidad según prefieras */
+    pointer-events: none;
+}
+</style>
+
+<!-- mini logo que aparece cuando el header se oculta -->
+<a href="index.html" class="mini-logo" aria-hidden="false">
+    <img src="Imag-enes/Ecardenas.webp" alt="logo" width="44" style="display:block;">
+</a>
+
+    <!-- mini whatsapp que aparece debajo de la mini-logo al ocultarse el header.
+         Debe desaparecer cuando el footer entra en pantalla -->
+    <a href="https://wa.me/50768225155?text=Nueva%20visita%20en%20tu%20pagina%20web
+" target="_blank" class="mini-whatsapp" aria-hidden="false" aria-label="Abrir WhatsApp - Contáctanos">
+        <img src="Imag-enes/whatsapp.webp" alt="whatsapp" width="28" style="display:block;">
+        <span class="mini-whatsapp-btn">Contáctanos!</span>
+    </a>
+
+    <style>
+    /* Header fijo y transición suave */
+    .top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: #000;
+        transition: transform .35s ease, opacity .35s ease;
+        will-change: transform, opacity;
+    }
+
+    /* Al agregar .hidden el header se desliza fuera */
+    .top.hidden {
+        transform: translateY(-110%);
+        opacity: 0;
+        pointer-events: none;
+    }
+    /* Mini-logo oculto por defecto y aparece cuando el header está oculto */
+    /* Para hacerlo más grande se aumenta 'width' aquí o la 'scale' en .top.hidden ~ .mini-logo */
+    .mini-logo {
+        position: fixed;
+        top: 10px;
+        left: 16px;
+        z-index: 1001;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+        transform: translateY(-6px) scale(.95);
+        transform-origin: left top;
+        transition: opacity .35s ease, transform .35s ease;
+        text-decoration: none;
+    }
+
+    .mini-logo img {
+ /* aumentado desde 5 /* aumentado desde 50px -> hace el mini-logo más grande por defecto */
+        height: auto;
+        display: block;
+        transition: transform .35s ease, width .35s ease;
+    }
+
+    /* selector que muestra la mini-logo cuando el header tiene .hidden */
+    .top.hidden ~ .mini-logo {
+        opacity: 1;
+        transform: translateY(0) scale(2.0);
+    }
+    .top.hidden ~ .mini-logo img {
+        width: 60px;
+    }
+
+    /* Mini-whatsapp: comportamiento y estilo similar, ubicada debajo de la mini-logo */
+    .mini-whatsapp {
+        position: fixed;
+        top: 72px; /* aparece debajo de la mini-logo */
+        left: 16px;
+        z-index: 1001;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        background: rgba(0,0,0,0.36);
+        border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        opacity: 0;
+        transform: translateY(-6px) scale(.95);
+        transform-origin: left top;
+        transition: opacity .35s ease, transform .35s ease, box-shadow .25s;
+        text-decoration: none;
+    }
+
+    .mini-whatsapp img {
+        width: 28px; /* más pequeño */
+        height: auto;
+        display:block;
+        transition: transform .35s ease, width .35s ease;
+        flex: 0 0 auto;
+    }
+
+    .mini-whatsapp-btn {
+        display: inline-block;
+        font-family: sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        color: #fff;
+        background: linear-gradient(90deg, #25D366 0%, #1eb980 100%);
+        padding: 6px 10px;
+        border-radius: 8px;
+        box-shadow: 0 6px 18px rgba(37,211,102,0.24), 0 0 10px rgba(37,211,102,0.14) inset;
+        transition: transform .15s ease, box-shadow .15s ease, opacity .15s;
+        white-space: nowrap;
+    }
+
+    .mini-whatsapp-btn:hover,
+    .mini-whatsapp:hover .mini-whatsapp-btn {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 26px rgba(37,211,102,0.28), 0 0 14px rgba(37,211,102,0.18) inset;
+    }
+
+    .top.hidden ~ .mini-whatsapp {
+        opacity: 1;
+        transform: translateY(0) scale(1.06);
+    }
+    .top.hidden ~ .mini-whatsapp img {
+        width: 32px;
+    }
+
+    /* Cuando el footer está visible, ocultar la mini-whatsapp */
+    .footer-visible .mini-whatsapp,
+    .footer-visible .top.hidden ~ .mini-whatsapp {
+        opacity: 0 !important;
+        transform: translateY(-6px) scale(.95) !important;
+        pointer-events: none !important;
+    }
+
+    /* ajustes responsivos */
+    @media (max-width: 480px) {
+        .mini-logo img { width: 36px; }
+        .titulo img { width: 200px; }
+
+        /* en pantallas pequeñas, cuando el header se oculta agrandar un poco menos */
+        .top.hidden ~ .mini-logo {
+            transform: translateY(0) scale(1.08);
+        }
+        .top.hidden ~ .mini-logo img { width: 44px; }
+
+        /* ajustar posición de la mini-whatsapp en pantallas pequeñas:
+           mover tanto mini-logo como mini-whatsapp al lado derecho */
+        .mini-logo { left: auto; right: 16px; transform-origin: right top; top: 10px; z-index:1002; }
+        .mini-logo img { width: 36px; }
+
+        .mini-whatsapp {
+            left: auto;
+            right: 16px;
+            top: 62px;
+            padding: 6px 8px;
+            gap: 8px;
+            transform-origin: right top;
+            z-index:1002;
+
+            /* más semi-transparente y efecto blur para fondo */
+            background: rgba(0,0,0,0.14);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            transition: opacity .35s ease, transform .35s ease, background .25s, box-shadow .25s;
+        }
+        .mini-whatsapp img { width: 24px; opacity: 0.95; }
+        .mini-whatsapp-btn {
+            font-size: 13px;
+            padding: 5px 8px;
+
+            /* botón también con semitransparencia para integrarse mejor */
+            background: linear-gradient(90deg, rgba(37,211,102,0.88) 0%, rgba(30,185,128,0.88) 100%);
+            box-shadow: 0 6px 18px rgba(37,211,102,0.12), 0 0 10px rgba(37,211,102,0.06) inset;
+            color: #fff;
+            opacity: 0.96;
+        }
+
+        /* evitar solapamiento en pantallas muy bajas: ajustar separación */
+        @media (max-height: 420px) {
+            .mini-logo { top: 8px; }
+            .mini-whatsapp { top: 56px; }
+        }
+
+        /* mantener animaciones/escala al aparecer */
+        .top.hidden ~ .mini-logo {
+            transform: translateY(0) scale(1.08);
+        }
+        .top.hidden ~ .mini-logo img { width: 44px; }
+
+        .top.hidden ~ .mini-whatsapp {
+            transform: translateY(0) scale(1.04);
+            opacity: 1;
+        }
+        .top.hidden ~ .mini-whatsapp img { width: 28px; }
+
+        /* la regla global .footer-visible .mini-whatsapp ya oculta el botón cuando entra el footer */
+        }
+        </style>
+
+        <script>
+        (function(){
+        var header = document.querySelector('.top');
+        if (!header) return;
+        var lastScroll = window.scrollY || 0;
+        var threshold = 50; // píxeles de desplazamiento antes de ocultar
+
+        function onScroll(){
+            var st = window.scrollY || 0;
+            // si se scrollea hacia abajo y ya pasó el umbral -> ocultar
+            if (st > threshold && st > lastScroll) {
+            header.classList.add('hidden');
+            } else if (st < lastScroll) {
+            // al scrollear hacia arriba mostrar
+            header.classList.remove('hidden');
+            }
+            lastScroll = st <= 0 ? 0 : st;
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        // inicializar según posición de scroll al cargar
+        onScroll();
+
+        // Observer para detectar cuando el footer entra en pantalla y ocultar la mini-whatsapp
+        var footer = document.querySelector('footer');
+        if (footer) {
+            var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+            if (entry.isIntersecting) {
+            document.documentElement.classList.add('footer-visible');
+            } else {
+            document.documentElement.classList.remove('footer-visible');
+            }
+            });
+            }, { root: null, threshold: 0.05 });
+            io.observe(footer);
+        }
+        })();
+        </script>
+<style>
+/* justificar todos los párrafos */
+p { text-align: justify; }
+</style>
+
+<main class="content">
+    <style>
+        /* Forzar negrita en todo el contenido dentro de .content */
+        .content, .content * {
+            font-weight: 800 !important;
+        }
+
+        /* Ajustes para que el texto se vea justificado, ordenado y "cuadrado" */
+        .content{
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            color: inherit;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* Justificado y mejor manejo de cortes de palabra */
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            -ms-hyphens: auto;
+            word-break: break-word;
+            box-sizing: border-box;
+        }
+
+        /* Mantener títulos alineados a la izquierda para mejor legibilidad */
+        .content h2, .content h3{
+            text-align: left;
+            margin: 0 0 12px 0;
+            line-height: 1.2;
+        }
+
+        /* Mejor presentación de listas para que las líneas adicionales queden alineadas */
+        .content ul{
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .content li{
+            display: block;
+            padding-left: 0.8rem;
+            text-indent: -0.8rem; /* permite que el texto multi-línea quede "cuadrado" respecto al borde */
+            margin-bottom: 6px;
+        }
+
+        /* Ajustes tipográficos por sección */
+        .hero p,
+        .por-que p,
+        .clientes p,
+        .aviso-legal p {
+            margin: 0 0 12px 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Disposición en dos columnas en pantallas amplias para aprovechar el ancho */
+        @media (min-width: 900px) {
+            .columns {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                align-items: start;
+            }
+        }
+    </style>
+
+    <section class="hero" aria-labelledby="hero-titulo" style="position:relative; left:50%; margin-left:-50vw; width:100vw; box-sizing:border-box; padding:40px 20px; background:transparent;">
+        <div style="max-width:1100px; margin:0; padding:0 20px; box-sizing:border-box; text-align:left;">
+            <h2 id="hero-titulo" style="font-size:28px; margin:0 0 12px 0; text-align:left;">Servicios Contables y Fiscales en Panamá</h2>
+            <p style="font-size:18px; margin:0 0 12px 0; text-align:left;">
+                Profesionalismo, cumplimiento y tranquilidad para tu negocio. Me encargo de los números para que tú puedas enfocarte en hacer crecer tu empresa, con la seguridad de estar cumpliendo la normativa vigente.
+            </p>
+            <p style="margin:0; text-align:left;">
+                Soy Contador Público Autorizado independiente en Panamá y ayudo a empresas, pymes y profesionales a mantener su contabilidad en orden y cumplir correctamente con sus obligaciones fiscales y laborales.
+            </p>
+        </div>
+    </section>
+    <section class="por-que" aria-labelledby="por-que-titulo" style="border-top:1px solid rgba(255,255,255,0.04);margin-top:20px;padding-top:24px;margin-left:50%;width:50vw;box-sizing:border-box;">
+        <h3 id="por-que-titulo" style="font-size:22px;text-align:left;">POR QUÉ ELEGIR MIS SERVICIOS?</h3>
+        <ul style="margin:12px 0 0 0;padding:0 18px;list-style:disc;list-style-position:inside;text-align:left;">
+            <li>Atención directa, sin intermediarios</li>
+            <li>Cumplimiento oportuno de obligaciones fiscales y laborales</li>
+            <li>Información clara y explicaciones sencillas</li>
+            <li>Confidencialidad y ética profesional</li>
+            <li>Acompañamiento continuo a tu negocio</li>
+        </ul>
+
+        <style>
+            /* En pantallas pequeñas usar ancho completo (no partir desde el centro) */
+            @media (max-width: 900px) {
+                .por-que {
+                    margin-left: 0 !important;
+                    width: 100% !important;
+                    padding-left: 20px !important;
+                    padding-right: 20px !important;
+                }
+            }
+        </style>
+    </section>
+
+
+
+    <section class="aviso-legal" style="border-top:1px solid rgba(255,255,255,0.04);margin-top:24px;padding-top:12px;color:rgba(255,255,255,0.75);font-size:13px;">
+        <strong>AVISO LEGAL</strong>
+        <p>
+            La información suministrada por los clientes es tratada con estricta confidencialidad y utilizada exclusivamente para fines contables y fiscales, de conformidad con las leyes vigentes de la República de Panamá.
+        </p>
+    </section>
+</main>
+
+<footer>
+
+<!-- WHATSAPP -->
+<div style="
+text-align:start;
+
+padding:25px;
+border-radius:12px;
+width:320px;
+color:white;
+font-family:sans-serif;
+margin-bottom:15px;
+">
+
+<div style="text-align:justify;">
+    <p style="font-size:18px; text-align:justify;">
+        Escríbenos directamente por WhatsApp desde esta página y recibe atención personalizada
+    </p>
+
+    <div class="ws" style="display:flex;align-items:center;gap:12px;margin-top:15px;">
+        <a href="https://wa.me/50768225155?text=Nueva%20visita%20en%20tu%20pagina%20web
+" target="_blank" class="contacto-btn ws">
+            <img src="Imag-enes/whatsapp.webp" width="40">
+            <span style="font-size:22px;font-weight:bold;color:#25D366;">
+                +507 6822-5155
+            </span>
+        </a>
+    </div>
+
+    <p style="font-size:18px; text-align:justify;">
+        O por el Correo Electronico
+    </p>
+</div>
+
+<a href="mailto:ecardenascpa@gmail.com" class="contacto-btn mail">
+  <img src="Imag-enes/correo1.webp" width="38">
+  <span style="font-size:18px;font-weight:bold;color:#9ecbff;">
+    ecardenascpa@gmail.com
+  </span>
+</a>
+<!-- HORARIO -->
+<style>
+footer { position: relative; padding: 20px; }
+
+/* horario centered absolute on large screens */
+.horario {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 8px 12px;
+    background: transparent;
+}
+.horario img { width: 36px; height: auto; }
+.horario span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* medium screens (not full-screen on PC): put at bottom of footer */
+@media (max-width: 1024px) and (min-width: 481px) {
+    .horario {
+        position: static;
+        transform: none;
+        margin: 12px auto 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 8px;
+        width: calc(100% - 40px);
+        max-width: 880px;
+    }
+    .horario img { width: 34px; }
+    .horario span { font-size: 17px; }
+}
+
+/* stacked and full-width on small screens */
+@media (max-width: 480px) {
+    .horario {
+        position: static;
+        transform: none;
+        margin: 12px auto;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 8px;
+        width: calc(100% - 40px);
+        max-width: 420px;
+    }
+    .horario img { width: 30px; }
+    .horario span { font-size: 16px; }
+}
+</style>
+<style>
+.atencion-panama {
+    position: absolute;
+    left: 50%;
+    top: 18%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    background: transparent;
+    z-index: 6;
+    box-sizing: border-box;
+    max-width: calc(100% - 40px); /* evita desbordes en pantallas pequeñas */
+    width: auto;
+    flex-wrap: wrap; /* permite que el texto baje de línea si hace falta */
+}
+.atencion-panama img {
+    width: 36px;
+    height: auto;
+    display:block;
+    flex: 0 0 auto;
+}
+.atencion-panama span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: normal;
+    word-break: break-word;
+    text-align: left;
+}
+
+/* Pantallas medianas: colocarlo en flujo normal para evitar solapamientos */
+@media (max-width: 1024px) {
+    .atencion-panama {
+        position: static;
+        transform: none;
+        margin: 12px auto 0;
+        flex-direction: row;
+        justify-content: center;
+        padding: 10px 8px;
+        max-width: 880px;
+    }
+    .atencion-panama img { width: 34px; }
+    .atencion-panama span { font-size: 17px; }
+}
+
+/* Pantallas pequeñas: apilar y usar todo el ancho disponible */
+@media (max-width: 480px)  {
+    .atencion-panama {
+        position: static;
+        transform: none;
+        margin: 12px auto;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 8px;
+        max-width: 420px;
+        align-items: center;
+    }
+    .atencion-panama img { width: 30px; }
+    .atencion-panama span { font-size: 16px; text-align: center; }
+}
+</style>
+
+<div class="atencion-panama" role="note" aria-label="Atención en Panamá">
+    <img src="Imag-enes/panama.webp" alt="Panamá">
+    <span>Atención en Panamá</span>
+</div>
+
+<div class="horario">
+    <img src="Imag-enes/relog.webp" width="36" alt="Reloj">
+    <span>
+        Horario: Lunes a Viernes 8 a.m. a 5:00 p.m.
+    </span>
+</div>
+
+
+
+</footer>
+ 
+
+    
+</body>
+<script src="script.js"> </script>
+</html>

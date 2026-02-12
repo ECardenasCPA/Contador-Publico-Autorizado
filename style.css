@@ -1,0 +1,160 @@
+/* ==================== ESTILOS GENERALES ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0b1d3a;          /* 🔵 azul marino fondo */
+  color: #e6ecff;               /* texto claro */
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  line-height: 1.6;
+  line-height: 1.6;
+  padding-top: 70px;
+}
+}
+
+/* ==================== HEADER ==================== */
+header.top{
+    padding: 30px;
+    position: fixed;
+    background: #000100;       /* 🔵 azul marino header */
+    width: 100%;
+    height: 100px;
+    box-shadow: 0 4px 1px rgb(3, 4, 48);
+}
+
+.top {
+    width: 100vw;
+}
+
+.top nav {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.titulo {
+    margin-right: auto;
+}
+
+.titulo a {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.titulo a:visited,
+.titulo a:hover,
+.titulo a:active {
+    color: #7fb3ff;            /* azul claro hover */
+    text-decoration: none;
+}
+
+.titulo a,
+.titulo h1 {
+    user-select: none;      
+    -webkit-user-select: none;
+    -ms-user-select: none;    
+}
+
+main{
+  flex:1;
+  padding-top:120px;
+}
+
+/* ==================== FOOTER ==================== */
+footer{
+  background:#000100;          /* azul marino oscuro */
+  color:#c9d8ff;
+  text-align:center;
+  padding:20px;
+  border-top:1px solid #1e3c72;
+}
+
+.correo{
+    text-align: start;
+}
+
+
+/* ==================== BOTONES CONTACTO ==================== */
+
+.contacto-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  transition:0.25s;
+  cursor:pointer;
+}
+
+/* hover pc */
+.contacto-btn:hover{
+  transform:scale(1.08);
+  filter:brightness(1.2);
+}
+
+/* click efecto */
+.contacto-btn:active{
+  transform:scale(0.92);
+  filter:brightness(0.8);
+}
+
+/* animacion suave icono */
+.contacto-btn img{
+  transition:0.25s;
+}
+
+
+
+/* active SOLO correo */
+.correo-btn:active{
+  transform:scale(0.92);
+  filter:brightness(0.8);
+}
+
+.correo-btn:active span{
+  color:#4aa3ff;   /* 🔵 azul activo al hacer click */
+}
+
+/* ===== BRILLO WHATSAPP ===== */
+.contacto-btn.ws:hover img{
+  filter:drop-shadow(0 0 8px #25D366);
+}
+
+/* click WhatsApp */
+.contacto-btn.ws:active img{
+  filter:drop-shadow(0 0 12px #25D366);
+}
+
+
+/* ===== BRILLO CORREO ===== */
+.contacto-btn.mail:hover img{
+  filter:drop-shadow(0 0 8px #4aa3ff);
+}
+
+/* click correo */
+.contacto-btn.mail:active img{
+  filter:drop-shadow(0 0 12px #4aa3ff);
+}
+
+
+.contacto-btn:hover{
+  transform:scale(1.06);
+}
+
+.contacto-btn:active{
+  transform:scale(0.93);
+}
